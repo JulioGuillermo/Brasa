@@ -6,7 +6,7 @@
 -- position, scale and VRR, written by brasa-monitors (so live config changes keep them, no flashing).
 local here = os.getenv("HOME") .. "/.config/hypr/"
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1.333333 })
-hl.monitor({ output = "",      mode = "preferred", position = "auto", scale = "auto" })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 local state = (os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")) .. "/brasa/"
 pcall(dofile, state .. "monitors/hyprland.lua")
 
@@ -14,113 +14,122 @@ pcall(dofile, state .. "monitors/hyprland.lua")
 hl.env("XCURSOR_THEME", "Fuchsia-Red")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-pcall(dofile, state .. "cursor.lua")   -- your cursor theme, chosen with brasa-themes (Brasa settings)
-hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")   -- Qt apps take Brasa's colors through qt5ct / qt6ct
+pcall(dofile, state .. "cursor.lua") -- your cursor theme, chosen with brasa-themes (Brasa settings)
+hl.env("QT_QPA_PLATFORMTHEME", "qt5ct") -- Qt apps take Brasa's colors through qt5ct / qt6ct
 
 ---- Autostart
 hl.on("hyprland.start", function()
-    hl.exec_cmd("~/.local/bin/brasa-autostart")
+	hl.exec_cmd("~/.local/bin/brasa-autostart")
 end)
 
 ---- Look
 hl.config({
-    general = {
-        gaps_in     = 4,
-        gaps_out    = 8,
-        border_size = 1,
-        col = {
-            active_border   = { colors = { "rgba(d00000dd)", "rgba(4a0008dd)" }, angle = 45 },
-            inactive_border = "rgba(0c1838ff)",
-        },
-        resize_on_border = true,
-        layout = "dwindle",
-    },
+	general = {
+		gaps_in = 4,
+		gaps_out = 8,
+		border_size = 1,
+		col = {
+			active_border = { colors = { "rgba(d00000dd)", "rgba(4a0008dd)" }, angle = 45 },
+			inactive_border = "rgba(0c1838ff)",
+		},
+		resize_on_border = true,
+		layout = "dwindle",
+	},
 
-    decoration = {
-        rounding       = 10,
-        rounding_power = 2,
-        active_opacity   = 1.0,
-        inactive_opacity = 0.96,
-        dim_inactive = true,
-        dim_strength = 0.06,
+	decoration = {
+		rounding = 10,
+		rounding_power = 2,
+		active_opacity = 1.0,
+		inactive_opacity = 0.96,
+		dim_inactive = true,
+		dim_strength = 0.06,
 
-        shadow = {
-            enabled        = true,
-            range          = 6,
-            render_power   = 3,
-            color          = 0x22ff0000,
-            color_inactive = 0x60000000,
-        },
+		shadow = {
+			enabled = true,
+			range = 6,
+			render_power = 3,
+			color = 0x22ff0000,
+			color_inactive = 0x60000000,
+		},
 
-        blur = {
-            enabled  = true,
-            size     = 5,
-            passes   = 2,
-            noise    = 0.02,
-            vibrancy = 0.17,
-        },
-    },
+		blur = {
+			enabled = true,
+			size = 5,
+			passes = 2,
+			noise = 0.02,
+			vibrancy = 0.17,
+		},
+	},
 
-    animations = { enabled = true },
+	animations = { enabled = true },
 
-    dwindle = { preserve_split = true },   -- the default layout; each workspace can have its own (Super+w)
-    scrolling = { explicit_column_widths = "0.5, 0.75, 1.0" },   -- the widths Super+s goes through
+	dwindle = { preserve_split = true }, -- the default layout; each workspace can have its own (Super+w)
+	scrolling = { explicit_column_widths = "0.5, 0.75, 0.9, 1.0" }, -- the widths Super+s goes through
 
-    -- X11 apps (XWayland) see the screen at its real resolution instead of being drawn at 100 % and
-    -- blown up (blurry with a fractional scale). brasa-monitors tells them the scale through Xft.dpi,
-    -- so the ones that honour it (GTK, Qt, FLTK 1.4, Electron...) draw themselves at the right size, sharp.
-    xwayland = { force_zero_scaling = true },
+	-- X11 apps (XWayland) see the screen at its real resolution instead of being drawn at 100 % and
+	-- blown up (blurry with a fractional scale). brasa-monitors tells them the scale through Xft.dpi,
+	-- so the ones that honour it (GTK, Qt, FLTK 1.4, Electron...) draw themselves at the right size, sharp.
+	xwayland = { force_zero_scaling = true },
 
-    misc = {
-        -- Variable refresh rate is set per monitor by brasa-monitors (each monitor's saved choice,
-        -- dynamic by default when its EDID declares a VRR range), so the global default stays off.
-        vrr = 0,
-        force_default_wallpaper = 0,
-        disable_hyprland_logo   = true,
-        disable_splash_rendering = true,
-        background_color = 0x00040f,
-    },
+	misc = {
+		-- Variable refresh rate is set per monitor by brasa-monitors (each monitor's saved choice,
+		-- dynamic by default when its EDID declares a VRR range), so the global default stays off.
+		vrr = 0,
+		force_default_wallpaper = 0,
+		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
+		background_color = 0x00040f,
+	},
 
-    input = {
-        kb_layout  = "es,us",
-        kb_variant = ",altgr-intl",
-        kb_options = "compose:ins",
-        repeat_rate  = 33,
-        repeat_delay = 500,
-        follow_mouse = 1,
-        sensitivity  = 0,
-        touchpad = {
-            natural_scroll = true,
-            disable_while_typing = true,
-        },
-        touchdevice = { output = "eDP-1" },
-        tablet      = { output = "eDP-1" },
-    },
+	input = {
+		kb_layout = "es,us",
+		kb_variant = ",altgr-intl",
+		kb_options = "compose:ins",
+		repeat_rate = 33,
+		repeat_delay = 500,
+		follow_mouse = 1,
+		sensitivity = 0,
+		touchpad = {
+			natural_scroll = true,
+			disable_while_typing = true,
+		},
+		touchdevice = { output = "eDP-1" },
+		tablet = { output = "eDP-1" },
+	},
 })
 
 ---- Animations: quick and smooth, with a small "pop" when opening
-hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1},  {0.32, 1} } })
-hl.curve("linear",       { type = "bezier", points = { {0, 0},     {1, 1} } })
-hl.curve("almostLinear", { type = "bezier", points = { {0.5, 0.5}, {0.75, 1} } })
-hl.curve("quick",        { type = "bezier", points = { {0.15, 0},  {0.1, 1} } })
-hl.curve("easy",         { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
+hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
+hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
+hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
 
-hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true, speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear", style = "slide" })
+hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows", enabled = true, speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, spring = "easy", style = "popin 87%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
+hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "slide" })
 
 ---- Blur behind the bar, notifications and menus
-for _, ns in ipairs({ "waybar", "swaync-control-center", "swaync-notification-window", "launcher", "rofi", "nwg-bar", "swayosd", "brasa-quick" }) do
-    hl.layer_rule({ match = { namespace = "^" .. ns .. "$" }, blur = true, ignore_alpha = 0.2 })
+for _, ns in ipairs({
+	"waybar",
+	"swaync-control-center",
+	"swaync-notification-window",
+	"launcher",
+	"rofi",
+	"nwg-bar",
+	"swayosd",
+	"brasa-quick",
+}) do
+	hl.layer_rule({ match = { namespace = "^" .. ns .. "$" }, blur = true, ignore_alpha = 0.2 })
 end
 
 ---- The frozen screen behind an area screenshot shows up at once
@@ -130,34 +139,34 @@ hl.layer_rule({ match = { namespace = "^brasa-freeze$" }, no_anim = true })
 hl.layer_rule({ match = { namespace = "^brasa-island$" }, no_anim = true })
 
 ---- Each workspace's window layout, chosen with Super+w (written by brasa-wm)
-BRASA_CENTERED = {}   -- the workspaces in a focus layout and their direction, set by workspace-layouts.lua
+BRASA_CENTERED = {} -- the workspaces in a focus layout and their direction, set by workspace-layouts.lua
 pcall(dofile, state .. "workspace-layouts.lua")
 ---- Focus layouts: the focused window in the middle, a sliver of each neighbour on both sides; the first
 ---- and the last at the edge, with the whole sliver on their one neighbour. Hyprland centres the focused
 ---- column on every workspace or on none, so this sets it for each window that gets the focus
 local function is_first_or_last(window, direction)
-    local axis = (direction == "down" or direction == "up") and "y" or "x"
-    local here = window.at[axis]
-    local first, last = here, here
-    for _, other in ipairs(hl.get_workspace_windows(window.workspace)) do
-        if not other.floating then
-            first = math.min(first, other.at[axis])
-            last = math.max(last, other.at[axis])
-        end
-    end
-    return here <= first or here >= last
+	local axis = (direction == "down" or direction == "up") and "y" or "x"
+	local here = window.at[axis]
+	local first, last = here, here
+	for _, other in ipairs(hl.get_workspace_windows(window.workspace)) do
+		if not other.floating then
+			first = math.min(first, other.at[axis])
+			last = math.max(last, other.at[axis])
+		end
+	end
+	return here <= first or here >= last
 end
 
 function BRASA_FOLLOW_CENTERED()
-    local window = hl.get_active_window()
-    local workspace = window and window.workspace
-    local scrolling = workspace and workspace.tiled_layout == "scrolling" and not window.floating
-    local direction = scrolling and BRASA_CENTERED[workspace.id]
-    local centered = direction and not is_first_or_last(window, direction)
-    hl.config({ scrolling = { focus_fit_method = centered and 0 or 1 } })
-    if direction then
-        hl.dispatch(hl.dsp.layout("colresize +0"))   -- places the focused column again, the new way
-    end
+	local window = hl.get_active_window()
+	local workspace = window and window.workspace
+	local scrolling = workspace and workspace.tiled_layout == "scrolling" and not window.floating
+	local direction = scrolling and BRASA_CENTERED[workspace.id]
+	local centered = direction and not is_first_or_last(window, direction)
+	hl.config({ scrolling = { focus_fit_method = centered and 0 or 1 } })
+	if direction then
+		hl.dispatch(hl.dsp.layout("colresize +0")) -- places the focused column again, the new way
+	end
 end
 hl.on("window.active", BRASA_FOLLOW_CENTERED)
 BRASA_FOLLOW_CENTERED()
@@ -167,31 +176,33 @@ pcall(dofile, state .. "keyboard.lua")
 ---- Window rules
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({
-    name  = "brasa-floating",
-    match = { class = "^(pavucontrol|org.pulseaudio.pavucontrol|blueman-manager|nm-connection-editor|brasa-mem|org.brasa.[A-Za-z]+)$" },
-    float = true,
+	name = "brasa-floating",
+	match = {
+		class = "^(pavucontrol|org.pulseaudio.pavucontrol|blueman-manager|nm-connection-editor|brasa-mem|org.brasa.[A-Za-z]+)$",
+	},
+	float = true,
 })
 -- Dialogs and other floating windows open centred, whatever position the app asks for (XWayland apps
 -- such as TigerVNC put their dialogs in the top-left corner). Windows without a class (drag icons) excluded.
 hl.window_rule({
-    name   = "brasa-center-floating",
-    match  = { class = ".+", float = true, fullscreen = false },
-    center = true,
+	name = "brasa-center-floating",
+	match = { class = ".+", float = true, fullscreen = false },
+	center = true,
 })
 hl.window_rule({
-    name  = "fix-xwayland-drags",
-    match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
-    no_focus = true,
+	name = "fix-xwayland-drags",
+	match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+	no_focus = true,
 })
 
 ---- Touchpad gestures: three-finger horizontal swipe switches workspace
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 ---- Mouse: Super + drag moves, Super + right button resizes
-hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 ---- Key bindings (dofile so that a reload picks up regenerated bindings)
 dofile(here .. "binds.lua")
@@ -199,22 +210,37 @@ dofile(here .. "binds.lua")
 ---- Remote keyboard: in a VNC/RDP/VM viewer every key, Super included, goes to the remote machine.
 -- X11 viewers such as TigerVNC cannot grab the keyboard on Wayland, so Hyprland switches to the "remote"
 -- submap (no bindings) while one of them has the focus. Ctrl+Super+Escape leaves or re-enters it by hand.
-local REMOTE_VIEWERS = {}   -- window classes (a set: Lua patterns have no "a|b")
-for _, c in ipairs({ "Vncviewer", "vncviewer", "wlvncc", "xfreerdp", "wlfreerdp", "sdl-freerdp", "sdl3-freerdp", "remote-viewer", "virt-viewer" }) do REMOTE_VIEWERS[c] = true end
+local REMOTE_VIEWERS = {} -- window classes (a set: Lua patterns have no "a|b")
+for _, c in ipairs({
+	"Vncviewer",
+	"vncviewer",
+	"wlvncc",
+	"xfreerdp",
+	"wlfreerdp",
+	"sdl-freerdp",
+	"sdl3-freerdp",
+	"remote-viewer",
+	"virt-viewer",
+}) do
+	REMOTE_VIEWERS[c] = true
+end
 hl.define_submap("remote", function()
-    hl.bind("CTRL + SUPER + Escape", hl.dsp.exec_cmd("~/.local/bin/brasa-wm remote-keys"),
-            { description = "Remote keyboard off" })
+	hl.bind(
+		"CTRL + SUPER + Escape",
+		hl.dsp.exec_cmd("~/.local/bin/brasa-wm remote-keys"),
+		{ description = "Remote keyboard off" }
+	)
 end)
 hl.on("window.active", function()
-    local w = hl.get_active_window()
-    local remote = w ~= nil and REMOTE_VIEWERS[w.class] == true
-    local current = hl.get_current_submap()
-    if remote and current ~= "remote" then
-        hl.dispatch(hl.dsp.submap("remote"))
-        hl.exec_cmd("~/.local/bin/brasa-osd input-keyboard-symbolic 'Remote keyboard on · Ctrl+Super+Esc to leave'")
-    elseif not remote and current == "remote" then
-        hl.dispatch(hl.dsp.submap("reset"))
-    end
+	local w = hl.get_active_window()
+	local remote = w ~= nil and REMOTE_VIEWERS[w.class] == true
+	local current = hl.get_current_submap()
+	if remote and current ~= "remote" then
+		hl.dispatch(hl.dsp.submap("remote"))
+		hl.exec_cmd("~/.local/bin/brasa-osd input-keyboard-symbolic 'Remote keyboard on · Ctrl+Super+Esc to leave'")
+	elseif not remote and current == "remote" then
+		hl.dispatch(hl.dsp.submap("reset"))
+	end
 end)
 
 ---- Settings made in HyprMod (the panel's Settings button): its own file, this machine's and ignored by
