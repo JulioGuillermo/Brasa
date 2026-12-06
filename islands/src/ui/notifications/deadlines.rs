@@ -7,18 +7,19 @@ use crate::services::notifications::notice::{LOW, Notice};
 
 const LOW_SECONDS: u64 = 4;
 const NORMAL_SECONDS: u64 = 6;
+const ANSWER_SECONDS: u64 = 10;
 const AFTER_HOVER_SECONDS: u64 = 2;
 
-/// How long it stays as a toast; None: until it is answered or closed.
-pub fn time_shown(notice: &Notice) -> Option<Duration> {
+/// How long it stays as a toast; the app's own expire time wins.
+pub fn time_shown(notice: &Notice) -> Duration {
     if notice.expire_ms > 0 {
-        return Some(Duration::from_millis(notice.expire_ms as u64));
+        return Duration::from_millis(notice.expire_ms as u64);
     }
     if notice.is_critical() || !notice.buttons.is_empty() {
-        return None;
+        return Duration::from_secs(ANSWER_SECONDS);
     }
     let seconds = if notice.urgency == LOW { LOW_SECONDS } else { NORMAL_SECONDS };
-    Some(Duration::from_secs(seconds))
+    Duration::from_secs(seconds)
 }
 
 #[derive(Default)]
@@ -28,9 +29,7 @@ pub struct Deadlines {
 
 impl Deadlines {
     pub fn start(&mut self, notice: &Notice, now: Instant) {
-        if let Some(time) = time_shown(notice) {
-            self.due.insert(notice.id, now + time);
-        }
+        self.due.insert(notice.id, now + time_shown(notice));
     }
 
     pub fn cancel(&mut self, notice_id: u32) {
@@ -65,21 +64,21 @@ mod tests {
 
     #[test]
     fn normal_lasts_six_seconds_and_low_four() {
-        assert_eq!(time_shown(&notice(1)), Some(Duration::from_secs(6)));
-        assert_eq!(time_shown(&Notice { urgency: LOW, ..notice(1) }), Some(Duration::from_secs(4)));
+        assert_eq!(time_shown(&notice(1)), Duration::from_secs(6));
+        assert_eq!(time_shown(&Notice { urgency: LOW, ..notice(1) }), Duration::from_secs(4));
     }
 
     #[test]
-    fn critical_and_buttons_wait_for_an_answer() {
-        assert_eq!(time_shown(&Notice { urgency: CRITICAL, ..notice(1) }), None);
+    fn critical_and_buttons_linger_ten_seconds() {
+        assert_eq!(time_shown(&Notice { urgency: CRITICAL, ..notice(1) }), Duration::from_secs(10));
         let button = Button { key: "reply".into(), label: "Reply".into() };
-        assert_eq!(time_shown(&Notice { buttons: vec![button], ..notice(1) }), None);
+        assert_eq!(time_shown(&Notice { buttons: vec![button], ..notice(1) }), Duration::from_secs(10));
     }
 
     #[test]
     fn the_app_s_expire_time_wins() {
         let critical_but_timed = Notice { urgency: CRITICAL, expire_ms: 1500, ..notice(1) };
-        assert_eq!(time_shown(&critical_but_timed), Some(Duration::from_millis(1500)));
+        assert_eq!(time_shown(&critical_but_timed), Duration::from_millis(1500));
     }
 
     #[test]

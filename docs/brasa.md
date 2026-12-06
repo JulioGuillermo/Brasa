@@ -468,7 +468,7 @@ To change modules, edit `docs/gen-waybar-swaync.py` and run
 The island is the notification server (`org.freedesktop.Notifications`): swaync is no longer started.
 See [Island](#island) for how they look.
 
-- Critical ones: red border, they do not go away by themselves.
+- Critical ones: red border; their toast lasts ten seconds, the notice stays in the centre.
 - **Sound**: a bell (`bell.oga`) for normal ones, `dialog-warning.oga` for critical ones, nothing
   for low-urgency ones (Brasa notices) or in "do not disturb".
 - **Bell** in the bar: click opens the notification centre (like `Super+n`), right click switches
@@ -578,8 +578,8 @@ between states, even when interrupted halfway. It shows two things, each one can
   one line for a moment.
 - **Notifications**: one that arrives shows up in the island with its
   buttons (Accept / Reject of a Bluetooth pairing...), next to the music line if something plays. It
-  leaves on its own after a few seconds; critical ones and ones with buttons wait for an answer. The
-  pointer on them keeps them.
+  leaves on its own after a few seconds, ten for critical ones and ones with buttons; the notice stays
+  in the centre until answered or closed. The pointer on them keeps them.
 - **Open** (`Super+m`, or rest the pointer on the edge, in the middle): the full music view and, below
   it, the notification centre: every notification, newest nearest the music, scrolling, with Do Not
   Disturb, Clear all and a button that closes the island. `x` on one deletes it; a click on it does
